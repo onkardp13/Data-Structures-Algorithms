@@ -1,0 +1,45 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Array
+{
+	int A[20];
+	int size;
+	int length;
+};
+
+
+void Display(struct Array arr) {
+	int i;
+	printf("\nElements are\n");
+	for ( i = 0; i < arr.length; i++) {
+		printf("%d ", arr.A[i]);
+	}
+}
+
+int Delete(struct Array* arr, int index) {
+
+	int deletedNumber = arr->A[index];
+
+	if (index >= 0 && index < arr->length - 1)
+	{
+		for (int i = index; i < arr->length - 1; i++) {
+			arr->A[i] = arr->A[i + 1];
+		}
+		arr->length--;
+
+		return deletedNumber;
+	}
+	return 0;
+}
+
+int main()
+{
+	struct  Array arr = { { 1,2,3,4,5 },10,5 };
+	
+	Display(arr);
+	printf("\nDeleted element: %d\n", Delete(&arr, 3));
+	Display(arr);
+}
+
+
